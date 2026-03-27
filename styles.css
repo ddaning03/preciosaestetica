@@ -1,0 +1,1059 @@
+/* =========================================
+   VARIABLES & TOKENS
+   ========================================= */
+:root {
+    /* Color Palette */
+    --color-cream: #F4F1ED;      /* Background principal, off-white elegante */
+    --color-cream-dark: #EAE6DF; /* Para fondos sutiles de bento cards */
+    --color-sand: #C8A27E;       /* Marrón claro / dorado cálido */
+    --color-terracotta: #A85D4B; /* Acento primary, cálido, femenino y clínico */
+    --color-beige: #DBC2A4;      /* Tono transicional */
+    --color-charcoal: #3A3A3A;   /* Texto principal, más suave que el negro puro */
+    --color-light: #FFFFFF;      /* Fondos blancos puros y texto sobre oscuro */
+
+    /* Typography */
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Montserrat', sans-serif;
+
+    /* Spacing & Borders */
+    --container-width: 1440px;
+    --padding-x: 5%;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    
+    /* Shadows */
+    --shadow-sm: 0 4px 12px rgba(58, 58, 58, 0.05);
+    --shadow-md: 0 10px 30px rgba(58, 58, 58, 0.08);
+    --shadow-hover: 0 20px 40px rgba(58, 58, 58, 0.12);
+}
+
+/* =========================================
+   RESET & BASE STYLES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .logo-preciosa, .title-line {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.bento-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--padding-x);
+}
+
+/* =========================================
+   TYPOGRAPHY UTILITIES
+   ========================================= */
+.logo-preciosa {
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    display: block;
+}
+.logo-estetica {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    display: block;
+    color: var(--color-charcoal);
+}
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    transition: background-color var(--transition), padding var(--transition), box-shadow var(--transition);
+    padding: 24px 0;
+}
+
+.navbar.scrolled {
+    background-color: rgba(244, 241, 237, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 16px 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--padding-x);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-charcoal);
+    transition: width var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-charcoal);
+    padding: 8px;
+}
+
+/* Mobile Menu Drawer */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: 100vh;
+    background-color: var(--color-cream);
+    z-index: 1000;
+    padding: 100px 40px;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-menu a {
+    font-size: 1.5rem;
+    font-family: var(--font-serif);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.mobile-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(5px);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.mobile-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.mobile-menu-close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero {
+    height: 100vh;
+    min-height: 800px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    padding-top: 80px; /* Offset nav */
+}
+
+.hero-content {
+    padding: 0 10% 0 12%; /* Increased padding-left to push text more towards the center */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: clamp(4rem, 11vw, 10rem);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    line-height: 0.85; /* Tighther line-height like reference */
+    letter-spacing: -0.02em; /* Makes massive text look more cohesive */
+    color: var(--color-charcoal);
+}
+
+.title-line {
+    display: block;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    font-weight: 300;
+    max-width: 500px;
+    margin-bottom: 3rem;
+    color: var(--color-charcoal);
+    padding-left: 5px; /* Slight optical adjustment */
+}
+
+.btn-primary, .btn-solid {
+    display: inline-block;
+    padding: 16px 36px;
+    background-color: transparent;
+    color: var(--color-charcoal);
+    border: 1px solid var(--color-charcoal);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    transition: all var(--transition);
+    border-radius: 4px;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-charcoal);
+    color: var(--color-cream);
+}
+
+.btn-solid {
+    background-color: var(--color-light);
+    color: var(--color-charcoal);
+    border-color: transparent;
+}
+
+.btn-solid:hover {
+    background-color: var(--color-sand);
+    color: var(--color-light);
+}
+
+.hero-image-wrapper {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 65%; /* Increased width slightly to balance out the centered text */
+    height: 100%;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-position: bottom right; /* Ensures she sticks to the bottom-right corner without random cutoffs */
+}
+
+.blend-mode-multiply {
+    mix-blend-mode: multiply;
+    object-fit: contain; /* Encaje natural desde al base */
+}
+
+/* =========================================
+   MARQUEE
+   ========================================= */
+.marquee-wrapper {
+    background-color: var(--color-charcoal);
+    color: var(--color-light);
+    padding: 24px 0;
+    overflow: hidden;
+    position: relative;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.marquee {
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    display: inline-block;
+}
+
+.marquee span {
+    display: inline-block;
+}
+
+.dot {
+    color: var(--color-sand);
+    margin: 0 40px;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Assuming content is duplicated */
+}
+
+/* =========================================
+   BENTO GRID SYSTEM (Shared)
+   ========================================= */
+.bento-card, .bento-item {
+    background-color: var(--color-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    transition: transform var(--transition), box-shadow var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.bento-card:hover, .bento-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.bg-sand { background-color: var(--color-sand); }
+.bg-terracotta { background-color: var(--color-terracotta); }
+.bg-cream { background-color: var(--color-cream-dark); }
+.bg-white { background-color: var(--color-light); }
+.color-light { color: var(--color-light); }
+.color-light h2, .color-light h3, .color-cream { color: var(--color-cream); }
+
+/* =========================================
+   PHILOSOPHY SECTION
+   ========================================= */
+.philosophy {
+    padding: 120px 0;
+}
+
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.card-philosophy-img {
+    height: 600px;
+}
+
+.card-philosophy-img img {
+    height: 100%;
+    width: 100%;
+}
+
+.floating-text-box {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    right: 40px;
+    background-color: var(--color-light);
+    padding: 40px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.floating-text-box h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--color-charcoal);
+}
+
+.floating-text-box p {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.card-philosophy-text {
+    height: 600px;
+    background-color: var(--color-sand);
+    color: var(--color-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+}
+
+.centered-title {
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+    color: var(--color-light);
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 0.1em;
+}
+
+.text-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    font-size: 1.15rem;
+    font-weight: 300;
+    text-align: center;
+}
+
+/* =========================================
+   TREATMENTS BENTO GRID
+   ========================================= */
+.treatments {
+    padding: 60px 0 120px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-size: 3rem;
+    color: var(--color-charcoal);
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-terracotta);
+}
+
+.treatments-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 400px;
+    gap: 24px;
+}
+
+.bento-item h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.bento-item p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+.bento-content {
+    padding: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Item 1: Dermatología Clínica */
+.item-dermatologia {
+    grid-column: span 2;
+    display: flex;
+}
+.item-dermatologia .bento-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.item-dermatologia .bento-image {
+    flex: 1;
+    padding: 20px 20px 20px 0;
+}
+.item-dermatologia img {
+    height: 100%;
+    border-radius: var(--radius-md);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Item 2: Regeneración Celular */
+.item-regeneracion {
+    grid-column: span 1;
+    grid-row: span 2;
+    height: calc(800px + 24px); /* auto-row * 2 + gap */
+}
+.item-regeneracion .image-full {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+}
+.item-regeneracion img { height: 100%; }
+.overlay-gradient {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%; height: 60%;
+    background: linear-gradient(to top, rgba(168, 93, 75, 0.95), transparent);
+}
+.item-regeneracion .content-bottom {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    z-index: 3;
+}
+
+/* Item 3: Estética Facial */
+.item-facial {
+    grid-column: span 1;
+    display: flex;
+    flex-direction: column;
+}
+.item-facial .image-top {
+    height: 55%;
+}
+.item-facial img { height: 100%; }
+.item-facial .bento-content {
+    padding: 25px;
+}
+.item-facial h3 { font-size: 1.5rem; }
+
+/* Item 4: Tecnología (NUEVO SPAN: 2 cols) */
+.item-tecnologia {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.item-tecnologia h3 { font-size: 2rem; }
+
+/* Item 5: Corporal (NUEVO SPAN: 1 col) */
+.item-corporal {
+    grid-column: span 1;
+    display: flex;
+    flex-direction: column;
+}
+.item-corporal .image-top {
+    height: 50%;
+}
+.item-corporal img { height: 100%; }
+.item-corporal h3 { font-size: 1.4rem; }
+
+/* =========================================
+   SOCIAL PROOF & CTA (DISEÑO MULTIELEMENTO)
+   ========================================= */
+.social-proof {
+    padding: 0 0 120px 0;
+}
+
+.social-proof .bento-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Testimonials Grid */
+.testimonials-multi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.testimonial-small-card {
+    padding: 40px;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.testimonial-small-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.testimonial-small-card .quote-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 20px;
+}
+
+.testimonial-small-card blockquote p {
+    font-size: 1.4rem;
+    font-style: italic;
+    font-family: var(--font-serif);
+    line-height: 1.4;
+    color: inherit;
+}
+
+.client-info-mini {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(0,0,0,0.05); /* very subtle separator */
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.client-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+.client-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: block;
+}
+
+/* CTA Banner Horizontal (Compact) */
+.cta-banner-horizontal {
+    background-color: var(--color-charcoal);
+    color: var(--color-light);
+    padding: 40px 60px;
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle background pattern for premium feel */
+.cta-banner-horizontal::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background-image: radial-gradient(circle at 70% 50%, rgba(200, 162, 126, 0.1), transparent);
+    z-index: 1;
+}
+
+.cta-banner-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cta-banner-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+    color: var(--color-sand);
+    letter-spacing: 0.05em;
+}
+
+.cta-banner-text p {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    font-weight: 300;
+}
+
+.cta-banner-action .btn-solid-dark {
+    background-color: var(--color-sand);
+    color: var(--color-light);
+    border: none;
+    padding: 18px 40px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+}
+
+.cta-banner-action .btn-solid-dark:hover {
+    background-color: var(--color-terracotta);
+    color: #fff;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer {
+    background-color: var(--color-cream-dark);
+    padding-top: 80px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+}
+
+.brand-desc {
+    margin: 20px 0;
+    font-size: 0.9rem;
+    color: #666;
+    max-width: 300px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-charcoal);
+    transition: all var(--transition);
+}
+
+.social-links a:hover {
+    background-color: var(--color-terracotta);
+    color: var(--color-light);
+}
+
+.footer h4 {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 25px;
+}
+
+.footer-contact p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.footer-contact i {
+    width: 16px;
+    min-width: 16px;
+    color: var(--color-sand);
+    margin-top: 4px;
+}
+
+.director-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.director-info p {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.footer-links ul li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    font-size: 0.9rem;
+    color: #555;
+    transition: color var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--color-terracotta);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 0;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.footer-bottom p {
+    padding: 30px 0;
+}
+
+.color-bar {
+    display: flex;
+    height: 8px;
+    width: 100%;
+}
+
+.color-bar div {
+    flex: 1;
+}
+
+/* =========================================
+   ANIMATIONS & UTILS
+   ========================================= */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-in-up {
+    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fade-in-slow {
+    opacity: 0;
+    animation: fadeIn 2s 0.3s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 1024px) {
+    .nav-links { display: none; }
+    .menu-toggle { display: block; }
+
+    .hero {
+        height: auto;
+        min-height: 100vh;
+        grid-template-columns: 1fr;
+        padding-top: 120px;
+        padding-bottom: 0;
+        text-align: center;
+        background-color: var(--color-cream);
+        overflow: hidden;
+    }
+    .hero-content {
+        padding: 0 5%;
+        align-items: center;
+        text-align: center;
+    }
+    .hero-title {
+        font-size: clamp(3rem, 10vw, 5rem);
+    }
+    .hero-image-wrapper {
+        position: relative;
+        width: 100%;
+        height: 60vh;
+        right: auto;
+        justify-content: center;
+        margin: 20px 0 0 0;
+        padding: 0;
+        overflow: hidden;
+    }
+    .hero-image {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center 10%; /* Foco en el rostro */
+        mix-blend-mode: normal !important; /* Desactivar multiply si causa bordes visibles */
+    }
+
+    .philosophy-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .card-philosophy-img {
+        height: auto;
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .card-philosophy-img img {
+        height: 350px;
+        width: 100%;
+        object-fit: cover;
+    }
+    .floating-text-box {
+        position: relative;
+        bottom: auto; left: auto; right: auto;
+        margin: -40px 20px 0 20px;
+        padding: 24px;
+    }
+    .floating-text-box h2 {
+        font-size: 1.6rem;
+    }
+    .floating-text-box p {
+        font-size: 0.9rem;
+    }
+    .card-philosophy-text {
+        height: auto;
+        min-height: auto;
+        padding: 40px 20px;
+    }
+    .centered-title {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+    }
+    .text-content {
+        font-size: 1rem;
+        gap: 15px;
+    }
+
+    .treatments-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+    }
+    .bento-item {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+        min-height: auto;
+        height: auto;
+        overflow: hidden; /* Evitar desbordes */
+    }
+    .bento-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .item-dermatologia {
+        flex-direction: column;
+    }
+    .item-dermatologia .bento-content {
+        flex: none;
+        justify-content: flex-start;
+        padding: 24px 24px 10px 24px;
+    }
+    .bento-item h3 {
+        font-size: 1.6rem;
+        margin-bottom: 10px;
+    }
+    .bento-item p {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+    .item-dermatologia .bento-image {
+        padding: 0;
+        height: 200px;
+    }
+    .item-dermatologia .bento-image img {
+        border-radius: var(--radius-md) var(--radius-md) 0 0;
+        box-shadow: none;
+    }
+    .bento-content {
+        padding: 24px;
+        flex: none;
+    }
+    .item-facial .image-top, .item-corporal .image-top {
+        height: 180px;
+        width: 100%;
+    }
+
+    .testimonials-multi-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .testimonial-small-card {
+        height: auto;
+        min-height: 0;
+        padding: 25px 20px;
+    }
+    .testimonial-small-card blockquote p {
+        font-size: 1rem;
+    }
+    .testimonial-small-card .quote-icon {
+        width: 24px;
+        height: 24px;
+        margin-bottom: 12px;
+    }
+    .client-info-mini {
+        padding-top: 15px;
+        margin-top: 15px;
+    }
+    .client-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .cta-banner-content {
+        flex-direction: column;
+        gap: 32px;
+        text-align: center;
+    }
+
+    /* FOOTER MOBILE FIXES (Moved from 480px to cover wider mobile screens) */
+    .footer-container { 
+        grid-template-columns: 1fr;
+        gap: 50px; 
+        text-align: center;
+    }
+    .footer-brand, .footer-contact, .footer-director, .footer-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .footer-contact p {
+        justify-content: center;
+        width: 100%;
+        word-break: break-all;
+        font-size: 0.85rem;
+        padding: 0 10px;
+    }
+    .footer-contact p i {
+        margin-top: 0;
+        margin-bottom: 5px;
+    }
+    .social-links {
+        justify-content: center;
+    }
+    .brand-desc {
+        margin: 20px auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title { font-size: 2.5rem; }
+    .cta-banner-text h2 { font-size: 1.6rem; }
+    .floating-text-box h2 { font-size: 1.4rem; }
+}

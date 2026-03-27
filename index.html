@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preciosa Estética | La Arquitectura de la Belleza</title>
+    <meta name="description" content="Centro de estética avanzada. Ciencia, precisión y regeneración dérmica. Tratamientos faciales y corporales.">
+    <!-- Google Fonts: Cormorant Garamond (Elegante, Serif) y Montserrat (Moderna, Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Feathers Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-preciosa">PRECIOSA</span>
+                <span class="logo-estetica">ESTÉTICA</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#intro">Introducción</a></li>
+                <li><a href="#filosofia">Filosofía</a></li>
+                <li><a href="#tratamientos">Tratamientos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <i data-feather="search"></i>
+                <button class="menu-toggle" id="mobile-menu-btn"><i data-feather="menu"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="intro">
+        <div class="hero-content fade-in-up">
+            <h1 class="hero-title">
+                <span class="title-line">PRECIOSA</span>
+                <span class="title-line">ESTÉTICA</span>
+            </h1>
+            <p class="hero-subtitle">La Arquitectura de la Belleza.<br>Ciencia, precisión y regeneración dérmica.</p>
+            <a href="#tratamientos" class="btn-primary">Descubrir Tratamientos</a>
+        </div>
+        <div class="hero-image-wrapper">
+            <img src="assets/hero_model.png" alt="Modelo estética de lujo, rostro de perfil" class="hero-image blend-mode-multiply fade-in-slow" loading="lazy">
+        </div>
+    </header>
+
+    <!-- Marquee Banner -->
+    <div class="marquee-wrapper">
+        <div class="marquee">
+            <span>CIENCIA Y PRECISIÓN <span class="dot">•</span> REGENERACIÓN DÉRMICA <span class="dot">•</span> ARQUITECTURA DE LA BELLEZA <span class="dot">•</span> TECNOLOGÍA AVANZADA <span class="dot">•</span> CIENCIA Y PRECISIÓN <span class="dot">•</span> REGENERACIÓN DÉRMICA <span class="dot">•</span> ARQUITECTURA DE LA BELLEZA <span class="dot">•</span> TECNOLOGÍA AVANZADA</span>
+        </div>
+    </div>
+
+    <!-- Filosofía Section -->
+    <section class="philosophy" id="filosofia">
+        <div class="bento-container philosophy-grid">
+            <div class="bento-card card-philosophy-img fade-up">
+                <img src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Regeneración dérmica suero" loading="lazy">
+                <div class="floating-text-box">
+                    <h2>LA REGENERACIÓN<br>COMIENZA EN EL<br>DETALLE</h2>
+                    <p>Diseñamos protocolos exclusivos que actúan desde el interior hacia el exterior. Nuestra aproximación a la estética combina el conocimiento médico riguroso con un profundo sentido del refinamiento anatómico.</p>
+                </div>
+            </div>
+            <div class="bento-card card-philosophy-text fade-up" style="transition-delay: 0.2s;">
+                <div class="text-content">
+                    <h3 class="centered-title">FILOSOFÍA</h3>
+                    <p>En Preciosa Estética entendemos que la verdadera belleza reside en la salud y el equilibrio. Cada tratamiento es concebido como una obra de arquitectura dérmica, donde evaluamos minuciosamente el estado del tejido, sus necesidades específicas y su capacidad de regeneración celular.</p>
+                    <p>Utilizamos principios activos de la más alta pureza y aparatología de vanguardia para asegurar resultados, manteniendo la naturalidad como la cúspide de nuestros estándares.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tratamientos Section (The Core Bento Grid) -->
+    <section class="treatments" id="tratamientos">
+        <div class="section-header fade-up">
+            <h2 class="section-title">TRATAMIENTOS SELECTOS</h2>
+            <p class="section-subtitle">Exclusividad y vanguardia en cada protocolo.</p>
+        </div>
+        
+        <div class="bento-container bento-grid treatments-grid">
+            
+            <!-- Dermatología Clínica -->
+            <div class="bento-item item-dermatologia fade-up bg-sand color-light">
+                <div class="bento-content">
+                    <h3>DERMATOLOGÍA<br>CLÍNICA</h3>
+                    <p>Enfoque médico sobre la regeneración tisular. Tratamos patologías cutáneas para devolver a la piel su equilibrio y vitalidad intrínseca.</p>
+                </div>
+                <div class="bento-image drop-shadow">
+                    <img src="https://images.unsplash.com/photo-1617897903246-719242758050?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Frasco de suero dermatológico" loading="lazy">
+                </div>
+            </div>
+
+            <!-- Regeneración Celular -->
+            <div class="bento-item item-regeneracion fade-up bg-terracotta color-cream">
+                <div class="bento-image image-full">
+                    <img src="assets/regeneracion.png" alt="Regeneración celular macro" loading="lazy">
+                    <div class="overlay-gradient"></div>
+                </div>
+                <div class="bento-content content-bottom text-center">
+                    <h3>REGENERACIÓN<br>CELULAR</h3>
+                    <p>Estimulación profunda de los fibroblastos para una producción arquitectónica de colágeno y elastina.</p>
+                </div>
+            </div>
+
+            <!-- Estética Facial -->
+            <div class="bento-item item-facial fade-up bg-cream">
+                <div class="bento-image image-top">
+                    <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tratamiento de estética facial" loading="lazy">
+                </div>
+                <div class="bento-content">
+                    <h3>ESTÉTICA<br>FACIAL</h3>
+                    <p>Armonización y perfeccionamiento del rostro mediante técnicas no invasivas, resaltando tus rasgos naturales.</p>
+                </div>
+            </div>
+
+            <!-- Tecnología de Precisión (span 2 cols) -->
+            <div class="bento-item item-tecnologia fade-up bg-white">
+                <div class="bento-content">
+                    <h3>TECNOLOGÍA<br>DE PRECISIÓN</h3>
+                    <p>Equipamiento de última generación al servicio de tu bienestar. Cuidado estético avanzado.</p>
+                </div>
+            </div>
+            
+            <!-- Estética Corporal (span 1 col, NUEVA CAJA PARA LLENAR ESPACIO) -->
+            <div class="bento-item item-corporal fade-up bg-beige">
+                <div class="bento-image image-top">
+                    <img src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Estética Corporal" loading="lazy">
+                </div>
+                <div class="bento-content">
+                    <h3>ESTÉTICA<br>CORPORAL</h3>
+                    <p>Masajes reductores y protocolos de relajación profunda.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Testimonials & CTA Section (NUEVO DISEÑO INTEGRADO) -->
+    <!-- Testimonials & CTA Section (DISEÑO MULTI-ELEMENTO BENTO) -->
+    <section class="social-proof" id="contacto">
+        <div class="bento-container">
+            
+            <!-- Fila superior: Grilla de Testimonios (3 tarjetas estáticas) -->
+            <div class="testimonials-multi-grid">
+                
+                <!-- Testimonio 1 -->
+                <div class="bento-card testimonial-small-card fade-up bg-sand color-light">
+                    <i data-feather="message-circle" class="quote-icon"></i>
+                    <blockquote>
+                        <p>"El nivel de personalización es insuperable. Mi piel logró una luminosidad espectacular."</p>
+                    </blockquote>
+                    <div class="client-info-mini">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Sofía V." class="client-avatar" loading="lazy">
+                        <div>
+                            <span class="client-name">Sofía V.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="bento-card testimonial-small-card fade-up bg-white" style="transition-delay: 0.1s;">
+                    <i data-feather="message-circle" class="quote-icon color-sand"></i>
+                    <blockquote>
+                        <p>"La tecnología que utilizan es de punta. Me explicaron cada paso dándome seguridad total."</p>
+                    </blockquote>
+                    <div class="client-info-mini">
+                        <img src="assets/client2.png" alt="Elena R." class="client-avatar" loading="lazy">
+                        <div>
+                            <span class="client-name">Elena R.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="bento-card testimonial-small-card fade-up bg-terracotta color-cream" style="transition-delay: 0.2s;">
+                    <i data-feather="message-circle" class="quote-icon color-cream"></i>
+                    <blockquote>
+                        <p>"Un oasis de profesionalismo en Buenos Aires. Resultados que superaron todas mis expectativas."</p>
+                    </blockquote>
+                    <div class="client-info-mini">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Lucía M." class="client-avatar" loading="lazy">
+                        <div>
+                            <span class="client-name">Lucía M.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Fila inferior: CTA Banner Horizontal Compacto -->
+            <div class="bento-card cta-banner-horizontal fade-up" style="transition-delay: 0.3s;">
+                <div class="cta-banner-content">
+                    <div class="cta-banner-text">
+                        <h2>TU CAMBIO COMIENZA HOY</h2>
+                        <p>Agenda tu consulta con nuestros especialistas.</p>
+                    </div>
+                    <div class="cta-banner-action">
+                        <a href="https://wa.me/5401134635550" target="_blank" rel="noopener noreferrer" class="btn-solid-dark">AGENDAR AHORA <i data-feather="arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container bento-container">
+            <div class="footer-brand">
+                <span class="logo-preciosa">PRECIOSA</span>
+                <span class="logo-estetica">ESTÉTICA</span>
+                <p class="brand-desc">Clínica dermatocosmiátrica y medicina estética. Especialistas en resaltar tu mejor versión.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/preciosaestetica.ok" target="_blank"><i data-feather="instagram"></i></a>
+                    <a href="https://www.facebook.com/people/preciosa_estetica10/100064054721663/" target="_blank"><i data-feather="facebook"></i></a>
+                    <a href="https://www.whatsapp.com/catalog/5491134635550/?app_absent=0&utm_source=ig" target="_blank" title="WhatsApp Business">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="feather"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-contact" id="contacto">
+                <h4>CONTACTO</h4>
+                <p><i data-feather="map-pin"></i> San Blas y Nazca, Buenos Aires, Argentina 1416</p>
+                <p><i data-feather="phone"></i> +54 9 11 3463-5550</p>
+            </div>
+
+            <div class="footer-director">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Director Médico" class="director-avatar" loading="lazy">
+                <div class="director-info">
+                    <h4>DIRECCIÓN MÉDICA</h4>
+                    <p>Dermatocosmiatra DC- 6805<br>Masoterapeuta M.P Nro. 1493-12</p>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>LINKS</h4>
+                <ul>
+                    <li><a href="#intro">Introducción</a></li>
+                    <li><a href="#filosofia">Filosofía</a></li>
+                    <li><a href="#tratamientos">Tratamientos</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Preciosa Estética. Todos los derechos reservados.</p>
+            <div class="color-bar">
+                <div style="background-color: var(--color-charcoal)"></div>
+                <div style="background-color: var(--color-terracotta)"></div>
+                <div style="background-color: var(--color-sand)"></div>
+                <div style="background-color: var(--color-beige)"></div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="mobile-menu-close" id="mobile-menu-close"><i data-feather="x"></i></button>
+        <a href="#intro">Introducción</a>
+        <a href="#filosofia">Filosofía</a>
+        <a href="#tratamientos">Tratamientos</a>
+        <a href="#contacto">Contacto</a>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
